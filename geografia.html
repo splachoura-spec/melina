@@ -480,6 +480,43 @@ const DEFS = [
 ];
 DEFS.forEach(d => { d.q = "Γράψε τον ορισμό: " + d.w; d.title = d.w; d.book = [d.short]; });
 
+
+/* ---------- Ορισμοί με κενά («Συμπλήρωσε τους ορισμούς»): e = λίγα κενά, h = πολλά κενά ---------- */
+const GAPS = {
+d1:{e:"Χάρτης είναι η [[απεικόνιση]] των στοιχείων ενός τοπίου με [[σύμβολα]] σε μια συγκεκριμένη χρονική στιγμή.",
+    h:"Χάρτης είναι η [[απεικόνιση]] των στοιχείων ενός [[τοπίου]] με [[σύμβολα]] σε μια συγκεκριμένη [[χρονική]] [[στιγμή]]."},
+d2:{e:"Η κλίμακα είναι ένας [[αριθμός]] που δηλώνει πόσες φορές [[μικρότερη]] είναι μία απόσταση πάνω στον χάρτη από την πραγματική της απόσταση στο έδαφος.",
+    h:"Η κλίμακα είναι ένας [[αριθμός]] που δηλώνει πόσες φορές [[μικρότερη]] είναι μία [[απόσταση]] πάνω στον [[χάρτη]] από την [[πραγματική]] της απόσταση στο [[έδαφος]]."},
+d3:{e:"Χαρτογράφος είναι ο [[επιστήμονας]] που κατασκευάζει [[χάρτες]].",
+    h:"Χαρτογράφος είναι ο [[επιστήμονας]] που [[κατασκευάζει]] [[χάρτες]]."},
+d4:{e:"Η πυξίδα είναι όργανο [[προσανατολισμού]] βασισμένο στην ιδιότητα που έχει η μαγνητική βελόνα να δείχνει πάντα τον [[Βορρά]].",
+    h:"Η πυξίδα είναι [[όργανο]] [[προσανατολισμού]] βασισμένο στην ιδιότητα που έχει η [[μαγνητική]] [[βελόνα]] να δείχνει [[πάντα]] τον [[Βορρά]]."},
+d5:{e:"Η ηπειρωτική Ελλάδα είναι το μεγάλο [[μακρόστενο]] κομμάτι ξηράς της Ελλάδας, που έχει σχήμα [[χερσονήσου]].",
+    h:"Η ηπειρωτική Ελλάδα είναι το [[μεγάλο]] [[μακρόστενο]] κομμάτι [[ξηράς]] της Ελλάδας, που έχει σχήμα [[χερσονήσου]]."},
+d6:{e:"Η νησιωτική Ελλάδα αποτελείται από όλα τα μικρά και μεγάλα [[νησιά]] της πατρίδας μας.",
+    h:"Η νησιωτική Ελλάδα αποτελείται από [[όλα]] τα [[μικρά]] και [[μεγάλα]] [[νησιά]] της πατρίδας μας."},
+d7:{e:"Ακτογραφικά στοιχεία ονομάζονται οι διάφορες [[μορφές]] που παρουσιάζουν οι [[ακτές]] ενός τόπου.",
+    h:"Ακτογραφικά στοιχεία ονομάζονται οι [[διάφορες]] [[μορφές]] που παρουσιάζουν οι [[ακτές]] ενός [[τόπου]]."},
+d8:{e:"Οριζόντιος διαμελισμός ενός τόπου είναι το [[σύνολο]] των ακτογραφικών στοιχείων του.",
+    h:"[[Οριζόντιος]] [[διαμελισμός]] ενός τόπου είναι το [[σύνολο]] των [[ακτογραφικών]] στοιχείων του."},
+d9:{e:"Χερσόνησος είναι μεγάλο κομμάτι [[ξηράς]] που εισχωρεί στη θάλασσα και βρέχεται από τις [[τρεις]] πλευρές του.",
+    h:"Χερσόνησος είναι [[μεγάλο]] κομμάτι [[ξηράς]] που [[εισχωρεί]] στη [[θάλασσα]] και [[βρέχεται]] από τις [[τρεις]] πλευρές του."},
+d10:{e:"Ακρωτήριο είναι το [[άκρο]] ενός τμήματος ξηράς που [[προεξέχει]] μέσα στη θάλασσα.",
+    h:"Ακρωτήριο είναι το [[άκρο]] ενός τμήματος [[ξηράς]] που [[προεξέχει]] μέσα στη [[θάλασσα]]."},
+d11:{e:"Κόλπος είναι τμήμα [[θάλασσας]] που εισχωρεί μέσα στην [[ξηρά]].",
+    h:"Κόλπος είναι [[τμήμα]] [[θάλασσας]] που [[εισχωρεί]] μέσα στην [[ξηρά]]."},
+d12:{e:"Όρμος είναι ένας [[μικρός]] κόλπος.",
+    h:"Όρμος είναι ένας [[μικρός]] [[κόλπος]]."},
+d13:{e:"Διώρυγα είναι μεγάλο [[τεχνητό]] κανάλι που ενώνει δύο θάλασσες, λίμνες ή ποταμούς.",
+    h:"Διώρυγα είναι μεγάλο [[τεχνητό]] [[κανάλι]] που [[ενώνει]] δύο [[θάλασσες]], [[λίμνες]] ή [[ποταμούς]]."},
+d14:{e:"Ισθμός είναι στενή λωρίδα [[ξηράς]] που ενώνει δύο στεριές και χωρίζει δύο [[θάλασσες]].",
+    h:"Ισθμός είναι [[στενή]] [[λωρίδα]] [[ξηράς]] που [[ενώνει]] δύο [[στεριές]] και [[χωρίζει]] δύο [[θάλασσες]]."},
+d15:{e:"Πορθμός είναι τμήμα [[θάλασσας]] που χωρίζει δύο ξηρές και ενώνει δύο [[θάλασσες]].",
+    h:"Πορθμός είναι τμήμα [[θάλασσας]] που [[χωρίζει]] δύο [[ξηρές]] και [[ενώνει]] δύο [[θάλασσες]]."}
+};
+function mkGap(d, lvl){ const {seg, ans} = parseBl(GAPS[d.n][lvl]); return {t:"ctype", sec:"gap", l:d.l, title:d.w, q:"Συμπλήρωσε τον ορισμό: " + d.w, seg, blanks: ans}; }
+function genGaps(lvl){ return shuffle(DEFS.slice()).map(d => mkGap(d, lvl)); }
+
 /* ---------- Σωστό ή Λάθος: [ομάδα, σωστή πρόταση, λάθος εκδοχή, εξήγηση] ---------- */
 const TF = [
 ["x","Χάρτης είναι η απεικόνιση των στοιχείων ενός τοπίου με σύμβολα σε μια συγκεκριμένη χρονική στιγμή.","Χάρτης είναι μια φωτογραφία ενός τοπίου τραβηγμένη από ψηλά.","Ο χάρτης χρησιμοποιεί σύμβολα, όχι φωτογραφίες."],
@@ -750,7 +787,7 @@ const TFS = TF.map(r => ({l:r[0], t:r[1], f:r[2], e:r[3]}));
 const MCS = MC.map(r => ({l:r[0], q:r[1], a:r[2], w:r.slice(3, 6)}));
 const WHOS = WHO.map(r => ({l:r[0], s:r[1], a:r[2], set:r[3]}));
 const CLS = CLOZE.map(r => ({l:r[0], s:r[1]}));
-const SECS = {tf:"Σωστό ή Λάθος", mc:"Πολλαπλής επιλογής", who:"Πού ανήκει;", match:"Αντιστοίχιση", cloze:"Συμπλήρωσε τα κενά", order:"Βάλε στη σειρά", acro:"Ακροστιχίδα", def:"Γράψε τον ορισμό", open:"Απάντησε στην ερώτηση"};
+const SECS = {tf:"Σωστό ή Λάθος", mc:"Πολλαπλής επιλογής", who:"Πού ανήκει;", match:"Αντιστοίχιση", cloze:"Συμπλήρωσε τα κενά", order:"Βάλε στη σειρά", acro:"Ακροστιχίδα", def:"Γράψε τον ορισμό", open:"Απάντησε στην ερώτηση", gap:"Συμπλήρωσε τον ορισμό"};
 const SECORD = ["tf","mc","who","match","cloze","order","acro","def","open"];
 const LSL = "geo19-learn-v1", LSH = "geo19-hist-v1", LSP = "geo19-prova-v1";
 
@@ -821,7 +858,7 @@ function acroGrid(q, words){
 }
 const upL = s => [...norm(s).replace(/ /g, "").toUpperCase()];
 function promptOf(it){
-  switch(it.t){ case "tf": return it.text; case "mc": return it.q + (it.sub ? " «" + it.sub + "»" : ""); case "open": return EQN[it.n].q; case "acro": return "Ακροστιχίδα"; case "ctype": return "Συμπλήρωσε τις λέξεις"; default: return it.q; }
+  switch(it.t){ case "tf": return it.text; case "mc": return it.q + (it.sub ? " «" + it.sub + "»" : ""); case "open": return EQN[it.n].q; case "acro": return "Ακροστιχίδα"; case "ctype": return it.q || "Συμπλήρωσε τις λέξεις"; default: return it.q; }
 }
 function keyFound(q, text){ const T = " " + phon(text) + " "; return q.keys.map(g => g.k.some(k => k[0] === "^" ? T.includes(" " + phon(k.slice(1)) + " ") : T.includes(phon(k)))); }
 function bookHTML(q){ let h = "", inList = false; q.book.forEach(p => { if(p.startsWith("• ")){ if(!inList){ h += "<ul>"; inList = true; } h += `<li>${esc(p.slice(2))}</li>`; } else { if(inList){ h += "</ul>"; inList = false; } h += `<p>${esc(p)}</p>`; } }); if(inList) h += "</ul>"; return h; }
@@ -857,7 +894,7 @@ function runItem(it, o){
   else if(T === "cloze"){ st.v = it.blanks.map(() => "");
     html = `<p class="qtext sm">${esc(it.q)}</p><div class="bank">${it.bank.map(w => `<span>${esc(w)}</span>`).join("")}</div><ol class="sents">${it.sents.map(s => `<li>${s.map(g => typeof g === "string" ? esc(g) : `<select class="bl" data-b="${g.b}" aria-label="κενό"><option value="">……</option>${it.bank.map(w => `<option>${esc(w)}</option>`).join("")}</select>`).join("")}</li>`).join("")}</ol>`; }
   else if(T === "ctype"){ st.v = it.blanks.map(() => "");
-    html = `<p class="qtext sm">Συμπλήρωσε τις λέξεις που λείπουν. Σου δίνουμε το πρώτο γράμμα.</p><div class="ctext">${it.seg.map(g => typeof g === "string" ? esc(g) : `<input type="text" class="cb" data-b="${g.b}" placeholder="${esc(it.blanks[g.b][0])}…" style="width:${Math.max(5, it.blanks[g.b].length + 3)}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="κενό ${g.b + 1}">`).join("")}</div><p class="hintline">Δεν πειράζουν οι τόνοι και τα μικρά ορθογραφικά.</p>`; }
+    html = `${it.title ? `<p class="qtext">📖 ${esc(it.title)}</p>` : ""}<p class="qtext sm">Συμπλήρωσε τις λέξεις που λείπουν. Σου δίνουμε το πρώτο γράμμα.</p><div class="ctext">${it.seg.map(g => typeof g === "string" ? esc(g) : `<input type="text" class="cb" data-b="${g.b}" placeholder="${esc(it.blanks[g.b][0])}…" style="width:${Math.max(5, it.blanks[g.b].length + 3)}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="κενό ${g.b + 1}">`).join("")}</div><p class="hintline">Δεν πειράζουν οι τόνοι και τα μικρά ορθογραφικά.</p>`; }
   else if(T === "order"){ st.seq = []; st.pool = shuffle(it.ev.map((_, i) => i));
     html = `<p class="qtext">${esc(it.q)}</p><p class="hintline">Πάτα με τη σειρά: <b>πρώτα το πιο μεγάλο</b>. Πάτα ξανά για να το βγάλεις.</p><div class="seq" id="seq"></div><div class="pool" id="pool"></div>`; }
   else if(T === "acro"){ st.v = it.rows.map(() => ""); st.hid = "";
@@ -1021,6 +1058,7 @@ function renderHome(){
     <div class="modes">
       <button data-go="learn"><span class="ic">🎯</span><b>Μάθε τις 16 ερωτήσεις</b><small>Οι ερωτήσεις της κυρίας σου, βήμα-βήμα μέχρι να τις ξέρεις · ⭐ ${tot} από 64</small></button>
       <button data-go="prova"><span class="ic">📝</span><b>Πρόβα διαγωνίσματος</b><small>Σωστό/Λάθος, πολλαπλής, πού ανήκει, αντιστοίχιση, κενά, σειρά, ακροστιχίδα, ορισμοί και ερωτήσεις ανάπτυξης · κάθε φορά άλλες</small></button>
+      <button data-go="gaps"><span class="ic">🧩</span><b>Συμπλήρωσε τους ορισμούς</b><small>Οι 15 ορισμοί με κενά · σου δίνουμε το πρώτο γράμμα · εύκολο ή δύσκολο</small></button>
       <button data-go="defs"><span class="ic">✍️</span><b>Γράψε τους ορισμούς</b><small>6 ορισμοί κάθε φορά, τους γράφεις μόνη σου · δεκτά τα ορθογραφικά</small></button>
       <button data-go="quick"><span class="ic">⚡</span><b>Γρήγορη εξάσκηση</b><small>Διάλεξε κεφάλαια · 10 γρήγορες ερωτήσεις</small></button>
       <button data-go="cards"><span class="ic">🃏</span><b>Κάρτες με τις απαντήσεις</b><small>Οι 16 ερωτήσεις σε κάρτες: σκέψου την απάντηση και μετά δες την</small></button>
@@ -1034,7 +1072,8 @@ function renderHome(){
     if(g === "learn") renderLearnHome();
     else if(g === "prova") startSet("prova", genProva());
     else if(g === "quick") renderQuickPick();
-    else if(g === "defs") startSet("quick", sample(DEFS, 6).map(mkDef));
+    else if(g === "defs") startSet("defs", sample(DEFS, 6).map(mkDef));
+    else if(g === "gaps") renderGapPick();
     else renderCard(0, false);
   });
   const rs = $("#resume"); if(rs) rs.onclick = () => { S = saved; renderPos(); };
@@ -1042,7 +1081,7 @@ function renderHome(){
 function historyCard(){
   const all = load(LSH, []); if(!all.length) return "";
   const rows = all.slice(-8).reverse().map(e => { const d = new Date(e.ts);
-    return `<div class="hrow"><span>${d.toLocaleDateString("el-GR", {day:"numeric", month:"short"})} · ${e.kind === "prova" ? "πρόβα" : "γρήγορη"}</span><div class="htr"><i style="width:${Math.max(3, e.pct)}%;background:${e.pct >= 80 ? "#1f9e5a" : e.pct >= 50 ? "#f0a020" : "#e5484d"}"></i></div><b>${e.pct}%</b></div>`; }).join("");
+    return `<div class="hrow"><span>${d.toLocaleDateString("el-GR", {day:"numeric", month:"short"})} · ${e.kind === "prova" ? "πρόβα" : e.kind === "gaps" ? "ορισμοί με κενά" : e.kind === "defs" ? "γράψε ορισμούς" : "γρήγορη"}</span><div class="htr"><i style="width:${Math.max(3, e.pct)}%;background:${e.pct >= 80 ? "#1f9e5a" : e.pct >= 50 ? "#f0a020" : "#e5484d"}"></i></div><b>${e.pct}%</b></div>`; }).join("");
   const pr = all.filter(e => e.kind === "prova"); const best = pr.length ? Math.max(...pr.map(e => e.pct)) : null;
   return `<div class="gap"></div><div class="card stack"><h2>📈 Οι προσπάθειές σου</h2>${best !== null ? `<p>Καλύτερο σκορ στην πρόβα: <b>${best}%</b></p>` : ""}<div>${rows}</div><p class="hintline">Τα σκορ μένουν μόνο σε αυτή τη συσκευή.</p></div>`;
 }
@@ -1101,7 +1140,7 @@ function renderPos(){
   const nextLabel = () => isLast() ? (LM ? "Τέλος γύρου →" : "Δες το αποτέλεσμα →") : "Επόμενη →";
   let tag, right;
   if(LM){ const q = EQN[pos.n]; setColor(L[q.l]); tag = `Ερώτηση ${q.n} · Βήμα ${pos.lvl + 1}: ${STEP[pos.lvl]}`; right = `<span class="stars" title="αστέρια">${starStr(learnStars()[q.n] || 0)}</span>`; }
-  else { setColor(P || !S.lk || S.lk === "all" ? null : L[S.lk]); const secs = SECORD.filter(k => S.items.some(x => x.sec === k)); tag = P ? `Θέμα ${secs.indexOf(it.sec) + 1} · ${SECS[it.sec]}` : SECS[it.sec]; right = `<span>${S.idx + 1} / ${S.items.length}</span>`; }
+  else { setColor(P || !S.lk || !L[S.lk] ? null : L[S.lk]); const secs = SECORD.filter(k => S.items.some(x => x.sec === k)); tag = P ? `Θέμα ${secs.indexOf(it.sec) + 1} · ${SECS[it.sec]}` : SECS[it.sec]; right = `<span>${S.idx + 1} / ${S.items.length}</span>`; }
   view.innerHTML = `<div class="card stack">
     <div class="qhead"><span class="tag">${tag}</span>${right}</div>
     ${dotsHTML()}
@@ -1184,20 +1223,33 @@ function finishSet(){
   const per = (key, keys, name) => keys.map(k => { const rs = res.filter(r => r[key] === k); if(!rs.length) return ""; const p = Math.round(rs.reduce((a, r) => a + r.pts, 0) / rs.reduce((a, r) => a + r.max, 0) * 100); return bar(name(k), p); }).join("");
   const lessonPct = Object.keys(L).map(k => { const rs = res.filter(r => r.l === k); if(!rs.length) return null; return {k, p: Math.round(rs.reduce((a, r) => a + r.pts, 0) / rs.reduce((a, r) => a + r.max, 0) * 100)}; }).filter(Boolean);
   const weak = lessonPct.filter(x => x.p < 70);
-  const msg = pct >= 90 ? "Είσαι έτοιμη για το διαγώνισμα! 🏆" : pct >= 75 ? "Πολύ καλά! Λίγη επανάληψη ακόμα 💪" : pct >= 50 ? "Καλή αρχή! Δες τα λάθη σου και ξαναδοκίμασε 🌱" : "Ας τα ξαναδούμε μαζί! Δοκίμασε το «Μάθε τις 15 ερωτήσεις» 📖";
+  const msg = pct >= 90 ? "Είσαι έτοιμη για το διαγώνισμα! 🏆" : pct >= 75 ? "Πολύ καλά! Λίγη επανάληψη ακόμα 💪" : pct >= 50 ? "Καλή αρχή! Δες τα λάθη σου και ξαναδοκίμασε 🌱" : "Ας τα ξαναδούμε μαζί! Δοκίμασε το «Μάθε τις 16 ερωτήσεις» 📖";
   const wrong = res.filter(r => !r.skipped && r.score < 0.999);
   view.innerHTML = `<div class="card stack">
-    <h2>${P ? "📝 Αποτέλεσμα πρόβας" : "⚡ Αποτέλεσμα"}</h2>
+    <h2>${P ? "📝 Αποτέλεσμα πρόβας" : S.mode === "gaps" ? "🧩 Αποτέλεσμα: ορισμοί με κενά" : "⚡ Αποτέλεσμα"}</h2>
     <div class="score"><span class="big">${pct}%</span><p class="hello">${msg}</p></div>
     ${skipped ? `<p class="hintline">${skipped} ${skipped === 1 ? "ερώτηση έμεινε" : "ερωτήσεις έμειναν"} χωρίς απάντηση και ${skipped === 1 ? "μετράει" : "μετράνε"} μηδέν.</p>` : ""}
     ${P ? `<h3>Ανά θέμα</h3><div class="bars">${per("sec", SECORD, k => SECS[k])}</div>` : ""}
     ${lessonPct.length > 1 ? `<h3>Ανά κεφάλαια</h3><div class="bars">${lessonPct.map(x => bar(L[x.k].n, x.p)).join("")}</div>` : ""}
     ${weak.length ? `<p>📖 Ξαναδιάβασε: <b>${weak.map(x => L[x.k].n + " (" + L[x.k].name + ")").join(", ")}</b></p>` : ""}
-    <div class="row"><button class="btn" id="again">${P ? "📝 Νέα πρόβα" : "⚡ Ξανά"}</button><button class="btn ghost" data-home>Αρχική</button></div>
+    <div class="row"><button class="btn" id="again">${P ? "📝 Νέα πρόβα" : "🔁 Ξανά"}</button><button class="btn ghost" data-home>Αρχική</button></div>
   </div>
   ${wrong.length ? `<div class="gap"></div><div class="card stack"><h2>🔍 Δες τα λάθη σου (${wrong.length})</h2>${wrong.map(r => `<div class="mist"><div class="q">${esc(r.q)}</div><div class="r">✔ ${esc(r.right)}</div></div>`).join("")}</div>` : ""}`;
   const kind = S.mode, lk = S.lk;
-  $("#again").onclick = () => kind === "prova" ? startSet("prova", genProva()) : startSet("quick", genQuick(lk), lk);
+  $("#again").onclick = () => kind === "prova" ? startSet("prova", genProva()) : kind === "gaps" ? startSet("gaps", genGaps(lk), lk) : kind === "defs" ? startSet("defs", sample(DEFS, 6).map(mkDef)) : startSet("quick", genQuick(lk), lk);
+}
+function renderGapPick(){
+  setColor(null); window.scrollTo(0, 0);
+  view.innerHTML = `<div class="card stack">
+    <div class="row between"><h2>🧩 Συμπλήρωσε τους ορισμούς</h2><button class="btn ghost sm" data-home>← Αρχική</button></div>
+    <p>Και οι 15 ορισμοί, με τη σειρά που τύχει. Γράφεις τις λέξεις που λείπουν· σου δίνουμε το πρώτο γράμμα.</p>
+    <div class="modes">
+      <button data-lv="e"><span class="ic">🌱</span><b>Εύκολο</b><small>1-2 κενά σε κάθε ορισμό: οι πιο σημαντικές λέξεις</small></button>
+      <button data-lv="h"><span class="ic">🔥</span><b>Δύσκολο</b><small>Πολλά κενά: σχεδόν όλος ο ορισμός</small></button>
+    </div>
+    <p class="hintline">Μετά το «Δύσκολο», δοκίμασε το «✍️ Γράψε τους ορισμούς» για να τους γράψεις ολόκληρους.</p>
+  </div>`;
+  view.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => startSet("gaps", genGaps(b.dataset.lv), b.dataset.lv));
 }
 function renderQuickPick(){
   setColor(null); window.scrollTo(0, 0);
