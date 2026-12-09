@@ -533,6 +533,8 @@ const byId=Object.fromEntries(BANK.map(q=>[q.id,q]));
 function stripT(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').normalize('NFC'); }
 function norm(s){ return String(s||'').normalize('NFC').toLowerCase().replace(/[\s\-–.,·]/g,'').replace(/σ$/,'ς'); }
 
+/* γραμμένο όλο με κεφαλαία: τα κεφαλαία δεν παίρνουν τόνο, άρα κανένα σημείωμα */
+function isCaps(s){ s=String(s||''); return /\p{Lu}/u.test(s) && s===s.toUpperCase(); }
 function lineNorm(s){ return String(s||'').normalize('NFC').toLowerCase().replace(/[.,;!·«»"'’:…?()]/g,' ').replace(/\s+/g,' ').trim().replace(/σ(?=\s|$)/g,'ς'); }
 function phon(s){ return stripT(lineNorm(s)).replace(/ει|οι/g,'ι').replace(/αι/g,'ε').replace(/[υη]/g,'ι').replace(/ω/g,'ο').replace(/(.)\1/g,'$1'); }
 const CONN=['γιατι','επειδη','διοτι','αφου','καθως','μια και','μια που'];
@@ -563,7 +565,7 @@ function judgeLine(q,val){
     return {ok: words.length>=base.length+2, note: words.length>=base.length+2?'':'Πρόσθεσε τουλάχιστον δύο λέξεις.'};
   }
   const v=lineNorm(raw);
-  for(const a of q.answers){ const A=lineNorm(a); if(v===A) return {ok:true}; if(stripT(v)===stripT(A)) return {ok:true,tone:a}; }
+  for(const a of q.answers){ const A=lineNorm(a); if(v===A) return {ok:true}; if(stripT(v)===stripT(A)) return isCaps(raw)?{ok:true}:{ok:true,tone:a}; }
   return {ok:false};
 }
 function gridBlanks(q){ const out=[]; q.rows.forEach(r=>r.slice(1).forEach(c=>parseFill(c).forEach(p=>{ if(p.b) out.push(p); }))); return out; }
@@ -580,7 +582,7 @@ function judgeBlank(val,blank){
   const v=norm(val); if(!v) return {ok:false};
   for(const a of blank.b){ const A=norm(a), W=norm(blank.stem+a);
     if(v===A||v===W) return {ok:true};
-    if(stripT(v)===stripT(A)||stripT(v)===stripT(W)) return {ok:true,tone:blank.stem+a}; }
+    if(stripT(v)===stripT(A)||stripT(v)===stripT(W)) return isCaps(val)?{ok:true}:{ok:true,tone:blank.stem+a}; }
   return {ok:false};
 }
 function tapWords(s){ return s.split(' '); }
