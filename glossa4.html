@@ -233,6 +233,19 @@ table.tt td:first-child{color:var(--muted);font-size:14px;white-space:nowrap}
 .warnb{background:#fff7d1;border-left:5px solid #e8b931;border-radius:10px;padding:8px 12px;font-size:16px}
 .btn:disabled{opacity:.45;cursor:default}
 @media (max-width:520px){ table.tt{font-size:14px} .tw{font-size:17px;padding:6px 10px} }
+textarea.lineinp{font-weight:600;font-size:18px}
+textarea.ok{border-color:var(--good);background:var(--good-soft)}
+textarea.no{border-color:var(--bad);background:var(--bad-soft)}
+.gridt input{width:100%;min-height:42px;font-size:16px;padding:6px 8px}
+.gridt td{vertical-align:middle}
+@media (max-width:520px){ .gridt input{font-size:15px;padding:5px 6px} .gridt td{padding:4px 3px} }
+.gridt{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gcol{display:grid;gap:8px}
+.gh{font-family:var(--f-display);font-weight:700;color:var(--c)}
+.grow{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:8px}
+.grow span{color:var(--muted);font-size:15px}
+.given{font-weight:700;padding:8px 2px}
+@media (max-width:600px){ .gridt{grid-template-columns:1fr} }
 
 </style>
 </head>
@@ -385,6 +398,129 @@ BANK.push({id:DELTA_ID,t:'O',type:'fill',big:true,q:'Το πλαίσιο από 
   text:'Θ[[ύ]]μ[[ω]]σα κι εγώ. Κακι[[ω]]μένος με όλους, αρν[[ή]]θηκα να πάω στη γαλανομάτα Ε[[γγ]]λεζ[[ί]]τσα, που, μετανι[[ω]]μέν[[η]] τώρα, με ξαναφ[[ώ]]ναζε κοντά της. Δε μ’ αρέσουν οι άνθρ[[ω]]ποι που ανακατ[[ώ]]νοντ[[αι]] στις δουλ[[ει]]ές των άλλων, κι ε[[νν]]οούσα να της το αποδ[[εί]]ξω.',
   why:'Θύμωσα κι εγώ. Κακιωμένος με όλους, αρνήθηκα να πάω στη γαλανομάτα Εγγλεζίτσα, που, μετανιωμένη τώρα, με ξαναφώναζε κοντά της. Δε μ’ αρέσουν οι άνθρωποι που ανακατώνονται στις δουλειές των άλλων, κι εννοούσα να της το αποδείξω.'});
 
+/* ======================= ΑΣΚΗΣΕΙΣ ΓΡΑΨΙΜΑΤΟΣ (όπως στο χαρτί) ======================= */
+function fk(t,k,q,text,why,stmt){ BANK.push({id:id(),t,k,type:'fill',q,text,why,stmt}); }
+function grid(t,k,q,rows,why){ BANK.push({id:id(),t,k,type:'grid',q,rows,why}); }
+function ln(t,k,q,stmt,answers,extra){ BANK.push(Object.assign({id:id(),t,k,type:'line',q,stmt,answers},extra||{})); }
+
+/* --- Άρθρα --- */
+const ARTQ='Γράψε το σωστό άρθρο.';
+fk('A','art',ARTQ,'Στην αυλή του παππού ζει [[ένας]] γάιδαρος. [[Ο]] γάιδαρος λέγεται Μαύρος. Μια μέρα ήρθε στην αυλή [[μια|μία]] αλεπού. [[Η]] αλεπού ήθελε να φάει [[τις]] κότες, αλλά [[ο]] Μαύρος άρχισε να φωνάζει.','ένας · Ο · μια · Η · τις · ο.');
+fk('A','art','Γράψε το αόριστο άρθρο στη σωστή πτώση.','Το κόκαλο [[ενός]] σκύλου · Χάιδεψα [[έναν]] σκύλο · Το φτερό [[μιας|μίας]] κότας · Είδα [[μια|μία]] κότα','ενός · έναν · μιας · μια.');
+fk('A','art','Γράψε το οριστικό άρθρο στη σωστή πτώση.','Η φωλιά [[της]] χελιδόνας · Οι φωνές [[των]] ζώων · Ταΐζω [[τις]] κότες · Βγάζω βόλτα [[τους]] σκύλους · Η ουρά [[του]] γατιού','της · των · τις · τους · του.');
+fk('A','art','Γράψε «την» ή «τη».','Ταΐζω [[την]] άσπρη κότα · Σηκώνω [[τη]] βαριά τσάντα · Είδα [[την]] καφετιά αρκούδα · Χαϊδεύω [[τη]] σταχτιά γάτα','την άσπρη (φωνήεν) · τη βαριά · την καφετιά (κ) · τη σταχτιά.');
+
+/* --- Επίθετα: παρένθεση στη σωστή μορφή --- */
+const PARQ='Γράψε το επίθετο της παρένθεσης στη σωστή μορφή.';
+fk('E','paren',PARQ,'Ο σκύλος μας έχει (καφετής) [[καφετιά]] αυτιά και (σταχτής) [[σταχτιά]] ουρά.','καφετιά (τα αυτιά) · σταχτιά (η ουρά).');
+fk('E','paren',PARQ,'Το ποτάμι ήταν (βαθύς) [[βαθύ]] και τα νερά του (βαθύς) [[βαθιά]].','το βαθύ · τα βαθιά.');
+fk('E','paren',PARQ,'Οι (βαρύς) [[βαριές]] πόρτες του αχυρώνα έτριζαν. Το κοτόπουλο έχει (κανελής) [[κανελιά]] φτερά.','οι βαριές · τα κανελιά.');
+fk('E','paren',PARQ,'Η γάτα κοιμήθηκε στο (θαλασσής) [[θαλασσί]] μαξιλάρι. Άκουγα τα πουλιά του (βαθύς) [[βαθιού]] δάσους.','το θαλασσί · του βαθιού.');
+fk('E','paren',PARQ,'Οι γάτες έχουν (μακρύς) [[μακριά]] μουστάκια. Ο ελέφαντας έχει (φαρδύς) [[φαρδιά]] αυτιά.','τα μακριά · τα φαρδιά.');
+fk('E','paren',PARQ,'Κουνάει την ουρά του ο (σταχτής) [[σταχτής]] σκύλος. Η ουρά του (σταχτής) [[σταχτή]] σκύλου είναι μακριά.','ο σταχτής · του σταχτή.');
+fk('E','paren',PARQ,'Οι (καφετής) [[καφετιοί]] σκύλοι έτρεχαν. Πήρα τους (ελαφρύς) [[ελαφριούς]] σάκους.','οι καφετιοί · τους ελαφριούς.');
+fk('E','paren',PARQ,'Τα πουλιά πέταξαν πάνω από τον (πλατύς) [[πλατύ]] κάμπο. Η γιαγιά έπλεξε μια (μενεξεδής) [[μενεξεδιά]] κουβέρτα.','τον πλατύ · μια μενεξεδιά.');
+fk('E','paren',PARQ,'Οι (παχύς) [[παχιές]] αγελάδες βόσκουν. Τα (τραχύς) [[τραχιά]] χέρια του βοσκού. Τα αυγά των (σταχτής) [[σταχτιών]] χηνών.','οι παχιές · τα τραχιά · των σταχτιών.');
+
+/* --- Επίθετα: η πτώση που θέλει το ρήμα --- */
+const VERBQ='Γράψε τις λέξεις της παρένθεσης στη σωστή πτώση, μαζί με το άρθρο.';
+fk('E','verb',VERBQ,'Χάιδεψα [[τον σταχτή γάτο]] (ο σταχτής γάτος). Κουβαλάω [[τη βαριά τσάντα]] (η βαριά τσάντα).','Χάιδεψα ποιον; ➜ αιτιατική: τον σταχτή γάτο · τη βαριά τσάντα.');
+fk('E','verb',VERBQ,'Το νερό [[του βαθιού πηγαδιού]] (το βαθύ πηγάδι) είναι κρύο. Η ουρά [[της καφετιάς αλεπούς]] (η καφετιά αλεπού) είναι φουντωτή.','Ποιανού; ➜ γενική: του βαθιού πηγαδιού · της καφετιάς αλεπούς.');
+fk('E','verb',VERBQ,'Τα παιδιά ταΐζουν [[τους καφετιούς σκύλους]] (οι καφετιοί σκύλοι). Ακούσαμε [[τις βαθιές φωνές]] (οι βαθιές φωνές) των βοσκών.','Ποιους; Ποιες; ➜ αιτιατική: τους καφετιούς σκύλους · τις βαθιές φωνές.');
+fk('E','verb',VERBQ,'Οι φωνές [[των σταχτιών χηνών]] (οι σταχτιές χήνες) ακούγονταν από μακριά. Το μαλλί [[του παχιού προβάτου]] (το παχύ πρόβατο) είναι ζεστό.','Ποιανών; Ποιανού; ➜ γενική: των σταχτιών χηνών · του παχιού προβάτου.');
+fk('E','verb',VERBQ,'Η φωλιά [[του σταχτιού περιστεριού]] (το σταχτί περιστέρι) είναι στη στέγη. Ο βοσκός έδεσε [[τον βαρύ σάκο]] (ο βαρύς σάκος) στο γαϊδούρι.','του σταχτιού περιστεριού (γενική) · τον βαρύ σάκο (αιτιατική).');
+
+/* --- Επίθετα: κλίνε (πίνακας) --- */
+const KQ='Κλίνε στον ενικό και στον πληθυντικό (άρθρο + επίθετο + ουσιαστικό).';
+grid('E','grid',KQ,[['ονομ.','ο σταχτής γάτος','[[οι σταχτιοί γάτοι]]'],['γεν.','[[του σταχτή γάτου]]','[[των σταχτιών γάτων]]'],['αιτ.','[[τον σταχτή γάτο]]','[[τους σταχτιούς γάτους]]']],'Στον ενικό του αρσενικού: η. Όλα τα άλλα: -ι-.');
+grid('E','grid',KQ,[['ονομ.','η καφετιά αρκούδα','[[οι καφετιές αρκούδες]]'],['γεν.','[[της καφετιάς αρκούδας]]','[[των καφετιών αρκούδων]]'],['αιτ.','[[την καφετιά αρκούδα]]','[[τις καφετιές αρκούδες]]']],'την καφετιά: το ν μένει πριν από κ.');
+grid('E','grid',KQ,[['ονομ.','το βαρύ κιβώτιο','[[τα βαριά κιβώτια]]'],['γεν.','[[του βαριού κιβωτίου]]','[[των βαριών κιβωτίων]]'],['αιτ.','[[το βαρύ κιβώτιο]]','[[τα βαριά κιβώτια]]']],'υ μόνο στο -ύ· όλα τα άλλα -ι-.');
+grid('E','grid',KQ,[['ονομ.','ο βαθύς λάκκος','[[οι βαθιοί λάκκοι]]'],['γεν.','[[του βαθιού λάκκου]]','[[των βαθιών λάκκων]]'],['αιτ.','[[τον βαθύ λάκκο]]','[[τους βαθιούς λάκκους]]']],'ο βαθύς · του βαθιού · τον βαθύ.');
+grid('E','grid',KQ,[['ονομ.','το θαλασσί πουκάμισο','[[τα θαλασσιά πουκάμισα]]'],['γεν.','[[του θαλασσιού πουκαμίσου]]','[[των θαλασσιών πουκαμίσων]]'],['αιτ.','[[το θαλασσί πουκάμισο]]','[[τα θαλασσιά πουκάμισα]]']],'το θαλασσί (ι) · του θαλασσιού.');
+grid('E','grid',KQ,[['ονομ.','η μακριά ουρά','[[οι μακριές ουρές]]'],['γεν.','[[της μακριάς ουράς]]','[[των μακριών ουρών]]'],['αιτ.','[[τη μακριά ουρά]]','[[τις μακριές ουρές]]']],'τη μακριά: πριν από μ φεύγει το ν.');
+
+/* --- Αιτιολογικές: γράψε την αιτιολογική --- */
+const COPYQ='Γράψε ολόκληρη την αιτιολογική πρόταση.';
+[['Τα χελιδόνια έφυγαν νότια, επειδή ήρθε ο χειμώνας.','επειδή ήρθε ο χειμώνας'],
+ ['Αφού δεν πεινάς, μη φας άλλο.','Αφού δεν πεινάς'],
+ ['Δεν μπορείς να λες μια γάτα δικιά σου, γιατί οι γάτες είναι ανεξάρτητες.','γιατί οι γάτες είναι ανεξάρτητες'],
+ ['Το φιλότιμό μου πειράχτηκε πολύ, γιατί τον Μήτσο δεν τον γνώριζα ακόμα αρκετά.','γιατί τον Μήτσο δεν τον γνώριζα ακόμα αρκετά'],
+ ['Μια που ήρθες, βοήθησέ με να ταΐσω τα κουνέλια.','Μια που ήρθες'],
+ ['Η αγελάδα δεν έδωσε γάλα, διότι ήταν άρρωστη.','διότι ήταν άρρωστη'],
+ ['Επειδή ο Μάγκας ήταν θυμωμένος, δεν ήθελε να φάει.','Επειδή ο Μάγκας ήταν θυμωμένος']
+].forEach(([s,a])=>ln('C','copy',COPYQ,s,[a],{why:'Από τον σύνδεσμο ως το κόμμα ή την τελεία.'}));
+
+/* --- Αιτιολογικές: ένωσε --- */
+const JOINQ='Ένωσε τις δύο προτάσεις σε μία, με αιτιολογικό σύνδεσμο (γιατί, επειδή, διότι…).';
+[['Η γάτα κρύφτηκε. Φοβήθηκε τον σκύλο.','κρυφτηκε','φοβηθηκε','Η γάτα κρύφτηκε, γιατί φοβήθηκε τον σκύλο.'],
+ ['Το κουτάβι κλαίει. Πεινάει.','κλαιει','πειναει','Το κουτάβι κλαίει, επειδή πεινάει.'],
+ ['Ο κήπος είναι γεμάτος λουλούδια. Οι μέλισσες έρχονται συχνά.','ερχονται','γεματος','Οι μέλισσες έρχονται συχνά, γιατί ο κήπος είναι γεμάτος λουλούδια.'],
+ ['Έκανε πολλή ζέστη. Ο σκύλος ξάπλωσε στη σκιά.','ξαπλωσε','ζεστη','Ο σκύλος ξάπλωσε στη σκιά, επειδή έκανε πολλή ζέστη.'],
+ ['Τα πουλιά πεινούσαν. Η Άννα τους έριξε ψίχουλα.','εριξε','πεινουσαν','Η Άννα έριξε ψίχουλα στα πουλιά, γιατί πεινούσαν.'],
+ ['Η αγελάδα δεν έδωσε γάλα. Ήταν άρρωστη.','εδωσε','αρρωστη','Η αγελάδα δεν έδωσε γάλα, επειδή ήταν άρρωστη.']
+].forEach(([s,main,cause,model])=>ln('C','join',JOINQ,s,[model],{check:'join',main,cause,why:'Πρώτα βρίσκω την αιτία· μπροστά της βάζω τον σύνδεσμο.'}));
+
+/* --- Αιτιολογικές: γράψε δική σου --- */
+const OWNQ='Συμπλήρωσε με μια δική σου αιτιολογική πρόταση (ξεκίνα με γιατί, επειδή, διότι, αφού…).';
+[['Ο σκύλος γαβγίζει, …','γιατί είδε μια γάτα.'],
+ ['Η Λίζα έδωσε νερό στη γάτα, …','επειδή διψούσε.'],
+ ['…, πήραμε ομπρέλα.','Επειδή έβρεχε'],
+ ['Τα χελιδόνια φεύγουν το φθινόπωρο, …','γιατί αρχίζει το κρύο.'],
+ ['Το γατάκι κρύφτηκε κάτω από το κρεβάτι, …','επειδή φοβήθηκε τη βροντή.']
+].forEach(([s,model])=>ln('C','causal',OWNQ,s,[model],{check:'causal',why:'Ένα σωστό παράδειγμα: '+model}));
+
+/* --- Απλές: κάνε απλή --- */
+const SIMPQ='Γράψε την πρόταση απλή: κράτα μόνο τους κύριους όρους.';
+[['Η παχουλή γάτα της γειτόνισσας έπιασε χθες ένα ποντίκι στο κελάρι.',['Η γάτα έπιασε ένα ποντίκι','Η γάτα έπιασε ποντίκι']],
+ ['Ο μικρός Λουκάς διαβάζει προσεκτικά ένα βιβλίο για τα ζώα.',['Ο Λουκάς διαβάζει ένα βιβλίο','Ο Λουκάς διαβάζει βιβλίο']],
+ ['Το καφετί σκυλάκι του Μήτσου είναι πολύ έξυπνο.',['Το σκυλάκι είναι έξυπνο']],
+ ['Τα μικρά πουλιά κελαηδούν χαρούμενα κάθε πρωί στον κήπο.',['Τα πουλιά κελαηδούν']],
+ ['Η άσπρη αγελάδα του θείου τρώει ήσυχα φρέσκο χορτάρι.',['Η αγελάδα τρώει χορτάρι']],
+ ['Ο πιστός σκύλος του παππού φυλάει κάθε βράδυ το σπίτι.',['Ο σκύλος φυλάει το σπίτι']],
+ ['Η μικρή Εύα ταΐζει με αγάπη τα κουνέλια της.',['Η Εύα ταΐζει τα κουνέλια']]
+].forEach(([s,a])=>ln('S','simple',SIMPQ,s,a,{why:'Μένουν μόνο: υποκείμενο, ρήμα, αντικείμενο ή κατηγορούμενο.'}));
+
+/* --- Επαυξημένες: μεγάλωσε --- */
+const EXPQ='Κάνε την πρόταση επαυξημένη: ξαναγράψ’ την και πρόσθεσε τουλάχιστον δύο λέξεις (τι λογής; ποιανού; πού; πότε; πώς;).';
+[['Η αγελάδα βόσκει.','Η καφετιά αγελάδα του θείου βόσκει ήσυχα στο λιβάδι.'],
+ ['Το γατάκι παίζει.','Το σταχτί γατάκι παίζει κάθε απόγευμα στην αυλή.'],
+ ['Ο σκύλος γαβγίζει.','Ο μικρός σκύλος του γείτονα γαβγίζει δυνατά.'],
+ ['Τα πουλιά πετούν.','Τα μικρά πουλιά πετούν ψηλά στον ουρανό.'],
+ ['Η κότα κάνει αυγά.','Η άσπρη κότα της γιαγιάς κάνει φρέσκα αυγά κάθε μέρα.']
+].forEach(([s,model])=>ln('S','expand',EXPQ,s,[model],{check:'expand',why:'Ένα σωστό παράδειγμα: '+model}));
+
+/* --- Κύριοι όροι --- */
+const OROIQ='Γράψε τους κύριους όρους της πρότασης.';
+fk('S','oroi',OROIQ,'Υποκείμενο: [[ο σκύλος|σκύλος]] · Ρήμα: [[φυλάει]] · Αντικείμενο: [[το σπίτι|σπίτι]]','Ποιος φυλάει; ο σκύλος · Τι φυλάει; το σπίτι.','Ο πιστός σκύλος φυλάει το σπίτι.');
+fk('S','oroi',OROIQ,'Υποκείμενο: [[τα παιδιά|παιδιά]] · Ρήμα: [[ταΐζουν]] · Αντικείμενο: [[τις κότες|κότες]]','Ποιοι ταΐζουν; τα παιδιά · Τι ταΐζουν; τις κότες.','Τα μικρά παιδιά ταΐζουν τις κότες.');
+fk('S','oroi',OROIQ,'Υποκείμενο: [[η Άννα|Άννα]] · Ρήμα: [[χαϊδεύει]] · Αντικείμενο: [[το κουτάβι|κουτάβι]]','Ποια χαϊδεύει; η Άννα · Τι χαϊδεύει; το κουτάβι.','Η Άννα χαϊδεύει απαλά το κουτάβι.');
+fk('S','oroi',OROIQ,'Υποκείμενο: [[ο σκύλος|σκύλος]] · Ρήμα: [[είναι]] · Κατηγορούμενο: [[πιστός]]','Μετά το «είναι» ➜ κατηγορούμενο: πιστός.','Ο σκύλος του παππού είναι πιστός.');
+fk('S','oroi',OROIQ,'Υποκείμενο: [[η γάτα|γάτα]] · Ρήμα: [[πίνει]] · Αντικείμενο: [[το γάλα|γάλα]]','Ποια πίνει; η γάτα · Τι πίνει; το γάλα.','Η μικρή γάτα πίνει το ζεστό γάλα.');
+
+/* --- Ορθογραφία: βρες το λάθος --- */
+const FIXQ='Μία λέξη έχει λάθος. Γράψ’ την σωστά.';
+[['Το τρίχομα του σκύλου είναι απαλό.','τρίχωμα'],
+ ['Ο Μάγκας θίμωσε με όλους.','θύμωσε'],
+ ['Οι γάτες είναι μονόχνωτες.','μονόχνοτες'],
+ ['Τα πιο συνηθησμένα χρώματα είναι το καστανοκόκκινο και το σταχτί.','συνηθισμένα'],
+ ['Δε θέλουν να ανίκουν σε κανέναν.','ανήκουν'],
+ ['Δε μ’ αρέσουν όσοι ανακατώνοντε στις δουλειές των άλλων.','ανακατώνονται'],
+ ['Η Εγκλεζίτσα ήταν μετανιωμένη.','Εγγλεζίτσα'],
+ ['Το σκυλάκι έχει πυρόξανθο τρίχωμα.','πυρρόξανθο'],
+ ['Οι γάτες είναι πλάσματα ανεξάρτιτα.','ανεξάρτητα'],
+ ['Ήθελα να της το αποδήξω.','αποδείξω'],
+ ['Το τρίχωμα έχει πολλούς συνδιασμούς χρωμάτων.','συνδυασμούς'],
+ ['Δεν μπορείς να θεωρής μια γάτα δικιά σου.','θεωρείς']
+].forEach(([s,a])=>ln('O','fix',FIXQ,s,[a],{why:'Σωστό: '+a+'.'}));
+
+/* είδος (k) για τις παλιές ερωτήσεις */
+BANK.forEach(q=>{ if(q.k) return;
+  if(q.type==='fill'){ q.k = q.id===DELTA_ID?'delta' : q.t==='A'?'art' : q.t==='E'?'end' : q.t==='O'?'letters':'fill'; }
+  else q.k=q.type; });
+/* Διαγώνισμα σαν στο σχολείο: μόνο γράψιμο */
+const PROVA_W=[['A','art',2],['E','grid',1],['E','paren',2],['E','verb',2],['C','copy',2],['C','join',2],['C','causal',1],['S','simple',2],['S','oroi',1],['S','expand',1],['O','delta',1],['O','letters',1],['O','fix',2]];
+const QUICK_K=['mc','pick','tap','end','letters'];
+
 /* ======================= ΒΟΗΘΗΤΙΚΑ ======================= */
 const $=s=>document.querySelector(s);
 const view=()=>document.getElementById('view');
@@ -396,6 +532,41 @@ function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const byId=Object.fromEntries(BANK.map(q=>[q.id,q]));
 function stripT(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').normalize('NFC'); }
 function norm(s){ return String(s||'').normalize('NFC').toLowerCase().replace(/[\s\-–.,·]/g,'').replace(/σ$/,'ς'); }
+
+function lineNorm(s){ return String(s||'').normalize('NFC').toLowerCase().replace(/[.,;!·«»"'’:…?()]/g,' ').replace(/\s+/g,' ').trim().replace(/σ(?=\s|$)/g,'ς'); }
+function phon(s){ return stripT(lineNorm(s)).replace(/ει|οι/g,'ι').replace(/αι/g,'ε').replace(/[υη]/g,'ι').replace(/ω/g,'ο').replace(/(.)\1/g,'$1'); }
+const CONN=['γιατι','επειδη','διοτι','αφου','καθως','μια και','μια που'];
+const ARTS=new Set(['ο','η','το','οι','τα','τον','την','τη','του','της','των','τους','τις']);
+function findConn(low){ // low: πεζά χωρίς τόνους
+  let best=null; for(const c of CONN){ const re=new RegExp('(^|[^\\p{L}])'+c+'(?![\\p{L}])','u'); const m=re.exec(low); if(m){ const p=m.index+m[1].length; if(!best||p<best.p) best={p,c}; } } return best; }
+function judgeLine(q,val){
+  const raw=String(val||'').trim(); if(!raw) return {ok:false};
+  if(q.check==='join'){
+    const low=stripT(raw.normalize('NFC').toLowerCase()); const f=findConn(low); if(!f) return {ok:false,note:'Δεν βρήκα αιτιολογικό σύνδεσμο (γιατί, επειδή, διότι, αφού…).'};
+    const has=(t,w)=>phon(t).includes(phon(w));
+    const before=low.slice(0,f.p), after=low.slice(f.p+f.c.length);
+    if(before.replace(/[^\p{L}]/gu,'')){ return {ok: has(after,q.cause)&&!has(after,q.main)&&has(before,q.main), note: has(after,q.main)?'Μπροστά από τον σύνδεσμο μπαίνει η αιτία, όχι το αποτέλεσμα.':''}; }
+    const cm=after.indexOf(',');
+    if(cm>=0){ const c1=after.slice(0,cm), c2=after.slice(cm); return {ok: has(c1,q.cause)&&!has(c1,q.main)&&has(c2,q.main)}; }
+    const ok=has(after,q.cause)&&has(after,q.main)&&phon(after).indexOf(phon(q.cause))<phon(after).indexOf(phon(q.main));
+    return {ok, note: ok?'Όταν η αιτιολογική μπαίνει πρώτη, βάζω κόμμα μετά.':''};
+  }
+  if(q.check==='causal'){
+    const low=stripT(lineNorm(raw)); const c=CONN.find(c=>low===c||low.startsWith(c+' '));
+    if(!c) return {ok:false,note:'Η αιτιολογική αρχίζει με γιατί, επειδή, διότι, αφού, καθώς, μια και, μια που.'};
+    return {ok: low.slice(c.length).trim().split(' ').filter(Boolean).length>=1};
+  }
+  if(q.check==='expand'){
+    const base=lineNorm(q.stmt).split(' '); const words=lineNorm(raw).split(' ');
+    const pw=new Set(words.map(phon)); const missing=base.filter(w=>!ARTS.has(w)&&!pw.has(phon(w)));
+    if(missing.length) return {ok:false,note:'Κράτα όλες τις λέξεις της πρότασης: λείπει «'+missing.join(', ')+'».'};
+    return {ok: words.length>=base.length+2, note: words.length>=base.length+2?'':'Πρόσθεσε τουλάχιστον δύο λέξεις.'};
+  }
+  const v=lineNorm(raw);
+  for(const a of q.answers){ const A=lineNorm(a); if(v===A) return {ok:true}; if(stripT(v)===stripT(A)) return {ok:true,tone:a}; }
+  return {ok:false};
+}
+function gridBlanks(q){ const out=[]; q.rows.forEach(r=>r.slice(1).forEach(c=>parseFill(c).forEach(p=>{ if(p.b) out.push(p); }))); return out; }
 
 /* κενά: [[σωστό|άλλο σωστό]] */
 function parseFill(text){
@@ -420,7 +591,7 @@ function clean(w){ return w.replace(/[.,;!·]/g,''); }
 let S=null; // {mode, theme, items:[{id,order}], ans:{}, done:{}, i}
 function newItem(q){ const it={id:q.id}; if(q.type==='mc') it.order=shuffle(q.opts.map((_,k)=>k)); return it; }
 function stratified(list,n){
-  const by={}; list.forEach(q=>{const k=q.type+(q.stmt&&q.opts[0]==='Σωστό'?'tf':''); (by[k]=by[k]||[]).push(q);});
+  const by={}; list.forEach(q=>{const k=q.k; (by[k]=by[k]||[]).push(q);});
   const groups=shuffle(Object.values(by).map(g=>shuffle(g))); const out=[];
   while(out.length<n && groups.some(g=>g.length)){ for(const g of groups){ if(g.length&&out.length<n) out.push(g.shift()); } }
   return out;
@@ -428,13 +599,18 @@ function stratified(list,n){
 function startProva(){
   let items=[];
   for(const t of Object.keys(PROVA)){
-    let pool=BANK.filter(q=>q.t===t && q.id!==DELTA_ID);
+    let pool=BANK.filter(q=>q.t===t && q.id!==DELTA_ID && QUICK_K.includes(q.k));
     let n=PROVA[t]; let pick;
     if(t==='O'){ pick=stratified(pool,n-1); pick.push(byId[DELTA_ID]); }
     else pick=stratified(pool,n);
     items=items.concat(shuffle(pick));
   }
   S={mode:'prova',items:items.map(newItem),ans:{},done:{},i:0,ts:Date.now()}; save(); renderQ();
+}
+function startWritten(){
+  let items=[];
+  for(const [t,k,n] of PROVA_W){ items=items.concat(shuffle(BANK.filter(q=>q.t===t&&q.k===k)).slice(0,n)); }
+  S={mode:'write',items:items.map(newItem),ans:{},done:{},i:0,ts:Date.now()}; save(); renderQ();
 }
 function startTheme(t){
   const pool=BANK.filter(q=>q.t===t);
@@ -448,10 +624,12 @@ function grade(q,it,a){
   if(q.type==='mc'){ return {score: a===0?1:0}; }          // a = index στο q.opts (0 = σωστό)
   if(q.type==='pick'){ return {score: a===q.ans?1:0}; }
   if(q.type==='fill'){ const bl=parseFill(q.text).filter(p=>p.b); let ok=0; const res=bl.map((b,k)=>{const r=judgeBlank((a||[])[k],b); if(r.ok) ok++; return r;}); return {score: ok/bl.length, res}; }
+  if(q.type==='line'){ const r=judgeLine(q,a); return {score:r.ok?1:0,res:[r]}; }
+  if(q.type==='grid'){ const bl=gridBlanks(q); let ok=0; const res=bl.map((b,k)=>{const r=judgeBlank((a||[])[k],b); if(r.ok) ok++; return r;}); return {score: ok/bl.length, res}; }
   if(q.type==='tap'){ const T=tapTarget(q).sort().join(','); const A=(a||[]).slice().sort((x,y)=>x-y).join(','); return {score: T===A?1:0}; }
   return {score:0};
 }
-function answered(q,a){ if(a==null) return false; if(q.type==='fill') return (a||[]).some(v=>v&&v.trim()); if(q.type==='tap') return a.length>0; return true; }
+function answered(q,a){ if(a==null) return false; if(q.type==='line') return !!String(a).trim(); if(q.type==='fill'||q.type==='grid') return (a||[]).some(v=>v&&v.trim()); if(q.type==='tap') return a.length>0; return true; }
 
 /* ======================= ΟΘΟΝΕΣ ======================= */
 function setColor(t){ const r=document.documentElement.style; r.setProperty('--c',t?TH[t].col:'#7a4cd9'); r.setProperty('--c-soft',t?TH[t].soft:'#efe8ff'); }
@@ -465,23 +643,25 @@ function renderStart(){
     <p class="hello">${name?'Γεια σου '+esc(name)+'! ':''}«Τα ζώα που ζουν κοντά μας» · διαγώνισμα Τετάρτη 16/12</p>
     ${run&&run.items&&Object.keys(run.done).length<run.items.length?`<button class="btn" id="resume">▶ Συνέχισε από εκεί που σταμάτησες (${Object.keys(run.done).length}/${run.items.length})</button>`:''}
     <div class="modes">
-      <button id="mProva"><span class="ic">📝</span><b>Πρόβα διαγωνίσματος</b><small>${Object.values(PROVA).reduce((a,b)=>a+b,0)} ερωτήσεις από όλη την ύλη · κάθε φορά διαφορετικές</small></button>
+      <button id="mWrite"><span class="ic">✍️</span><b>Διαγώνισμα σαν στο σχολείο</b><small>${PROVA_W.reduce((a,x)=>a+x[2],0)} ασκήσεις που τις γράφεις: κλίση, επίθετα στη σωστή πτώση, αιτιολογικές, απλές/επαυξημένες, ορθογραφία · κάθε φορά άλλες</small></button>
+      <button id="mProva"><span class="ic">📝</span><b>Γρήγορη πρόβα με επιλογές</b><small>${Object.values(PROVA).reduce((a,b)=>a+b,0)} ερωτήσεις, κυρίως με κουμπιά · για ζέσταμα</small></button>
       <button id="mTheory"><span class="ic">📖</span><b>Θεωρία</b><small>όλοι οι κανόνες σε μία σελίδα</small></button>
     </div>
     <h2>⚡ Εξάσκηση σε ένα θέμα</h2>
-    <div class="lgrid">${Object.keys(TH).map(t=>`<button class="lbtn" data-t="${t}" style="border-color:${TH[t].col};background:${TH[t].soft}"><b style="color:${TH[t].col}">${TH[t].ic} ${TH[t].name}</b><span>${BANK.filter(q=>q.t===t).length} ερωτήσεις · παίζεις 12</span></button>`).join('')}</div>
+    <div class="lgrid">${Object.keys(TH).map(t=>`<button class="lbtn" data-t="${t}" style="border-color:${TH[t].col};background:${TH[t].soft}"><b style="color:${TH[t].col}">${TH[t].ic} ${TH[t].name}</b><span>${BANK.filter(q=>q.t===t).length} ασκήσεις · παίζεις 12</span></button>`).join('')}</div>
     <p class="note2">Στα κουτάκια γράφεις με ελληνικά. Αν ξεχάσεις μόνο τον τόνο, μετράει σωστό, αλλά σου δείχνει πού μπαίνει.</p>
   </div>
   ${histCard(hist)}
   <p class="foot"><a href="index.html">← Στην αρχική σελίδα με όλα τα κουίζ</a></p>`;
   $('#mProva').onclick=startProva;
+  $('#mWrite').onclick=startWritten;
   $('#mTheory').onclick=renderTheory;
   document.querySelectorAll('.lbtn').forEach(b=>b.onclick=()=>startTheme(b.dataset.t));
   const r=$('#resume'); if(r) r.onclick=()=>{ S=run; renderQ(); };
 }
 function histCard(h){
   if(!h.length) return '';
-  const rows=h.slice(-8).map(e=>{const d=new Date(e.ts); return `<div class="hrow"><span>${d.toLocaleDateString('el-GR',{day:'numeric',month:'short'})} · ${e.mode==='prova'?'Πρόβα':TH[e.theme]?TH[e.theme].name:''}</span><div class="htr"><i style="width:${Math.max(3,e.pct)}%;background:${e.pct>=80?'#1f9e5a':e.pct>=50?'#f0a020':'#e5484d'}"></i></div><b>${e.pct}%</b></div>`;}).join('');
+  const rows=h.slice(-8).map(e=>{const d=new Date(e.ts); return `<div class="hrow"><span>${d.toLocaleDateString('el-GR',{day:'numeric',month:'short'})} · ${e.mode==='write'?'Διαγώνισμα':e.mode==='prova'?'Πρόβα':TH[e.theme]?TH[e.theme].name:''}</span><div class="htr"><i style="width:${Math.max(3,e.pct)}%;background:${e.pct>=80?'#1f9e5a':e.pct>=50?'#f0a020':'#e5484d'}"></i></div><b>${e.pct}%</b></div>`;}).join('');
   return `<div class="gap"></div><div class="card stack"><h2>📈 Οι προσπάθειές σου</h2><div>${rows}</div></div>`;
 }
 
@@ -507,6 +687,18 @@ function qBody(q,it,a,locked,g){
       return `<input type="text" class="${c}" data-k="${k}" value="${esc(v)}" style="width:${w+2.2}ch" autocomplete="off" autocapitalize="off" spellcheck="false" ${locked?'disabled':''}>`;
     }).join('')+`</div>`;
   }
+  if(q.type==='line'){
+    let c=''; if(locked&&g) c=g.score===1?'ok':'no';
+    h+=`<textarea class="lineinp ${c}" rows="2" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Γράψε εδώ…" ${locked?'disabled':''}>${esc(a||'')}</textarea>`;
+  }
+  if(q.type==='grid'){
+    // αρίθμηση κενών όπως στο gridBlanks: γραμμή-γραμμή, πρώτα ενικός μετά πληθυντικός
+    const idx={}; let k=-1; q.rows.forEach((r,ri)=>r.slice(1).forEach((c,ci)=>{ if(parseFill(c).some(p=>p.b)) idx[ri+'_'+ci]=++k; }));
+    const cellH=(ri,ci)=>{ const cell=q.rows[ri][ci+1]; const key=ri+'_'+ci; if(!(key in idx)) return `<div class="given">${esc(cell)}</div>`;
+      const j=idx[key]; const v=(a||[])[j]||''; let c=''; if(locked&&g) c=g.res[j].ok?'ok':'no';
+      return `<input type="text" class="${c}" data-k="${j}" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false" ${locked?'disabled':''}>`; };
+    h+=`<div class="gridt">`+['Ενικός','Πληθυντικός'].map((nm,ci)=>`<div class="gcol"><div class="gh">${nm}</div>`+q.rows.map((r,ri)=>`<label class="grow"><span>${esc(r[0])}</span>${cellH(ri,ci)}</label>`).join('')+`</div>`).join('')+`</div>`;
+  }
   if(q.type==='tap'){
     const sel=new Set(a||[]); const tgt=new Set(tapTarget(q));
     h+=`<div class="tapw">`+tapWords(q.s).map((w,k)=>{
@@ -519,14 +711,18 @@ function qBody(q,it,a,locked,g){
 function fbHTML(q,it,a,g){
   if(g.score===1){
     const tones=(g.res||[]).filter(r=>r.tone).map(r=>r.tone);
-    return `<div class="fb ok"><strong>Μπράβο! ✔</strong>${tones.length?`✍️ Μόνο πρόσεξε τον τόνο: <b>${tones.map(esc).join(', ')}</b>`:''}</div>`;
+    const nt=(g.res||[]).map(r=>r.note).filter(Boolean);
+    return `<div class="fb ok"><strong>Μπράβο! ✔</strong>${tones.length?`✍️ Μόνο πρόσεξε τον τόνο: <b>${tones.map(esc).join(', ')}</b><br>`:''}${nt.length?'✍️ '+esc(nt.join(' '))+'<br>':''}${q.type==='line'&&q.check?esc(q.why):''}</div>`;
   }
   let right='';
   if(q.type==='mc') right=q.opts[0];
   if(q.type==='pick') right=q.opts[q.ans];
   if(q.type==='tap') right=q.target;
+  if(q.type==='fill'||q.type==='grid') right=rightText(q);
+  let lab='Σωστό:', note='';
+  if(q.type==='line'){ right=q.answers[0]; if(q.check) lab='Ένα σωστό παράδειγμα:'; note=(g.res[0]&&g.res[0].note)||''; }
   const part=g.score>0;
-  return `<div class="fb ${part?'part':'no'}"><strong>${part?'Σχεδόν! Μερικά θέλουν διόρθωση.':'Όχι ακριβώς.'}</strong>${right?`Σωστό: <b>${esc(right)}</b><br>`:''}${q.why?esc(q.why):''}</div>`;
+  return `<div class="fb ${part?'part':'no'}"><strong>${part?'Σχεδόν! Μερικά θέλουν διόρθωση.':'Όχι ακριβώς.'}</strong>${note?esc(note)+'<br>':''}${right?`${lab} <b>${esc(right)}</b><br>`:''}${q.why&&!(q.check&&q.type==='line')?esc(q.why):''}</div>`;
 }
 function dotsHTML(){
   return `<div class="dots">`+S.items.map((it,k)=>{const q=byId[it.id]; let c='dot'; if(S.done[k]!==undefined){ const sc=S.done[k]; c+= sc===1?' d-ok':sc>0?' d-part':' d-no'; } else if(answered(q,S.ans[k])) c+=' d-draft'; if(k===S.i) c+='" style="outline:3px solid var(--c);outline-offset:1px'; return `<button class="${c}" data-j="${k}">${k+1}</button>`;}).join('')+`</div>`;
@@ -555,7 +751,8 @@ function bindQ(q,it){
   const locked=S.done[S.i]!==undefined;
   if(!locked){
     if(q.type==='mc'||q.type==='pick') document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ S.ans[S.i]=+b.dataset.k; save(); document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b)); });
-    if(q.type==='fill') document.querySelectorAll('.ctext input').forEach(inp=>{ inp.oninput=()=>{ const arr=(S.ans[S.i]||[]).slice(); arr[+inp.dataset.k]=inp.value; S.ans[S.i]=arr; save(); }; inp.onkeydown=e=>{ if(e.key==='Enter'){ const all=[...document.querySelectorAll('.ctext input')]; const nx=all[all.indexOf(inp)+1]; if(nx) nx.focus(); else check(); } }; });
+    if(q.type==='line'){ const ta=document.querySelector('.lineinp'); ta.oninput=()=>{ S.ans[S.i]=ta.value; save(); }; }
+    if(q.type==='fill'||q.type==='grid') document.querySelectorAll('.ctext input, .gridt input').forEach(inp=>{ inp.oninput=()=>{ const arr=(S.ans[S.i]||[]).slice(); arr[+inp.dataset.k]=inp.value; S.ans[S.i]=arr; save(); }; inp.onkeydown=e=>{ if(e.key==='Enter'){ const all=[...document.querySelectorAll('.ctext input, .gridt input')]; const nx=all[all.indexOf(inp)+1]; if(nx) nx.focus(); else check(); } }; });
     if(q.type==='tap') document.querySelectorAll('.tw').forEach(b=>b.onclick=()=>{ const s=new Set(S.ans[S.i]||[]); const k=+b.dataset.k; s.has(k)?s.delete(k):s.add(k); S.ans[S.i]=[...s]; save(); b.classList.toggle('on'); });
     $('#check').onclick=check;
     $('#skip').onclick=()=>go(S.i+1);
@@ -589,16 +786,18 @@ function renderResult(){
     <div class="score"><div class="big">${pct}%</div><div>${(Math.round(tot*10)/10).toString().replace('.',',')} στις ${S.items.length} ερωτήσεις</div></div>
     <div class="bars">${Object.keys(per).map(t=>{const p=Math.round(100*per[t].s/per[t].n); return `<div class="barrow"><span>${TH[t].ic} ${TH[t].name}</span><div class="tr"><i style="width:${Math.max(3,p)}%;background:${TH[t].col}"></i></div><b>${p}%</b></div>`;}).join('')}</div>
     ${wrong.length?`<h2>Ξαναδές αυτά</h2>`+wrong.map(x=>`<div class="mist"><div class="q">${x.k+1}. ${esc(x.q.stmt||x.q.q)}</div><div class="r">✔ ${esc(rightText(x.q))}</div></div>`).join(''):'<p>Δεν έκανες κανένα λάθος! 🎉</p>'}
-    <div class="row"><button class="btn" id="again">${S.mode==='prova'?'📝 Νέα πρόβα':'⚡ Ξανά αυτό το θέμα'}</button><button class="btn ghost" id="home2">⌂ Αρχική</button></div>
+    <div class="row"><button class="btn" id="again">${S.mode==='write'?'✍️ Νέο διαγώνισμα':S.mode==='prova'?'📝 Νέα πρόβα':'⚡ Ξανά αυτό το θέμα'}</button><button class="btn ghost" id="home2">⌂ Αρχική</button></div>
   </div>`;
   const mode=S.mode, th=S.theme; store(LS_RUN,undefined);
-  $('#again').onclick=()=> mode==='prova'?startProva():startTheme(th);
+  $('#again').onclick=()=> mode==='write'?startWritten():mode==='prova'?startProva():startTheme(th);
   $('#home2').onclick=renderStart;
 }
 function rightText(q){
   if(q.type==='mc') return q.opts[0];
   if(q.type==='pick') return q.opts[q.ans]+(q.why?' · '+q.why:'');
   if(q.type==='tap') return q.target;
+  if(q.type==='line') return q.answers[0];
+  if(q.type==='grid'){ const st=c=>c.replace(/\[\[([^\]|]+)[^\]]*\]\]/g,'$1'); return 'Ενικός: '+q.rows.map(r=>st(r[1])).join(', ')+' | Πληθυντικός: '+q.rows.map(r=>st(r[2])).join(', '); }
   if(q.type==='fill') return q.text.replace(/\[\[([^\]|]+)[^\]]*\]\]/g,'$1');
   return '';
 }
@@ -636,6 +835,10 @@ function selftest(){
     if(q.type==='pick'){ right=q.ans; wrong=(q.ans+1)%q.opts.length; }
     if(q.type==='fill'){ right=parseFill(q.text).filter(p=>p.b).map(p=>p.b[0]); wrong=right.map(()=> 'ζζ'); }
     if(q.type==='tap'){ right=tapTarget(q); wrong=[0]; if(tapTarget(q).includes(0)) wrong=[tapWords(q.s).length-1]; }
+    if(q.type==='line'){ right=q.answers[0]; wrong='ζζζ'; }
+    if(q.type==='grid'){ right=gridBlanks(q).map(p=>p.b[0]); wrong=right.map(()=>'ζζ'); }
+    if(q.k==='copy' && !q.stmt.includes(q.answers[0])){ bad++; log.push('COPY '+q.id); }
+    if(q.k==='fix' && q.stmt.includes(q.answers[0])){ bad++; log.push('FIX '+q.id); }
     const g1=grade(q,it,right).score, g2=grade(q,it,wrong).score;
     if(q.type==='tap'){ const w=tapWords(q.s); const got=tapTarget(q).map(k=>w[k]).join(' '); if(clean(got)!==clean(q.target)){bad++; log.push('TAPMISMATCH '+q.id+' '+got);} }
     if(g1!==1||g2!==0){ bad++; log.push('FAIL '+q.id+' '+q.type+' '+g1+' '+g2); }
@@ -644,6 +847,17 @@ function selftest(){
   // τόνος & ολόκληρη λέξη
   const tq=BANK.find(q=>q.type==='fill'&&q.text.startsWith('Η αλεπού'));
   const r1=grade(tq,{}, ['ι']); const r2=grade(tq,{},['πορτοκαλί']); if(r1.score!==1||!r1.res[0].tone||r2.score!==1){bad++; log.push('TONE');}
+  // ειδικοί έλεγχοι γραψίματος
+  const J=BANK.find(q=>q.check==='join'&&q.cause==='φοβηθηκε');
+  const jt=[['Επειδή φοβήθηκε τον σκύλο, η γάτα κρύφτηκε.',1],['Η γάτα φοβήθηκε τον σκύλο, γιατί κρύφτηκε.',0],['η γατα κρυφτικε γιατι φοβιθικε τον σκυλο',1],['Η γάτα κρύφτηκε και φοβήθηκε.',0],['Επειδή φοβήθηκε τον σκύλο η γάτα κρύφτηκε',1]];
+  jt.forEach(([v,e])=>{ if(grade(J,{},v).score!==e){bad++; log.push('JOIN '+v);} });
+  const CA=BANK.find(q=>q.check==='causal');
+  [['γιατί πεινάει',1],['επειδη ηθελε να παιξει',1],['όταν πεινάει',0],['γιατί',0],['μια και ήταν βράδυ',1]].forEach(([v,e])=>{ if(grade(CA,{},v).score!==e){bad++; log.push('CAUSAL '+v);} });
+  const EX=BANK.find(q=>q.check==='expand'&&q.stmt==='Η αγελάδα βόσκει.');
+  [['Η μεγάλη αγελάδα βόσκει ήσυχα.',1],['Η αγελάδα βόσκει.',0],['Η καφετιά γίδα βόσκει στο λιβάδι.',0],['Η αγελαδα βοσκει στο λιβαδι',1]].forEach(([v,e])=>{ if(grade(EX,{},v).score!==e){bad++; log.push('EXPAND '+v);} });
+  const SI=BANK.find(q=>q.k==='simple');
+  if(grade(SI,{},'η γατα επιασε ενα ποντικι').score!==1){bad++; log.push('SIMPLE tone');}
+  try{ startWritten(); if(S.items.length!==20){bad++; log.push('WRITE LEN '+S.items.length);} renderQ(); renderResult(); }catch(e){ bad++; log.push('WRITE '+e.message); }
   try{ startProva(); if(S.items.length!==30){bad++; log.push('PROVA LEN '+S.items.length);} renderResult(); renderStart(); renderTheory(); }catch(e){ bad++; log.push('FLOW '+e.message); }
   store(LS_HIST,undefined); store(LS_RUN,undefined);
   document.title='SELFTEST '+(bad?'BAD '+bad:'OK')+' '+BANK.length;
