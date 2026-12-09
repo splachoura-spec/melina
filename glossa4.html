@@ -554,9 +554,10 @@ function judgeLine(q,val){
     return {ok, note: ok?'Όταν η αιτιολογική μπαίνει πρώτη, βάζω κόμμα μετά.':''};
   }
   if(q.check==='causal'){
-    const low=stripT(lineNorm(raw)); const c=CONN.find(c=>low===c||low.startsWith(c+' '));
-    if(!c) return {ok:false,note:'Η αιτιολογική αρχίζει με γιατί, επειδή, διότι, αφού, καθώς, μια και, μια που.'};
-    return {ok: low.slice(c.length).trim().split(' ').filter(Boolean).length>=1};
+    // Οδηγία Μάικ: αν έχει βάλει αιτιολογικό σύνδεσμο, μετράει σωστό ό,τι κι αν γράφει
+    const low=stripT(raw.normalize('NFC').toLowerCase());
+    if(!findConn(low)) return {ok:false,note:'Η αιτιολογική αρχίζει με γιατί, επειδή, διότι, αφού, καθώς, μια και, μια που.'};
+    return {ok:true};
   }
   if(q.check==='expand'){
     const base=lineNorm(q.stmt).split(' '); const words=lineNorm(raw).split(' ');
@@ -854,7 +855,7 @@ function selftest(){
   const jt=[['Επειδή φοβήθηκε τον σκύλο, η γάτα κρύφτηκε.',1],['Η γάτα φοβήθηκε τον σκύλο, γιατί κρύφτηκε.',0],['η γατα κρυφτικε γιατι φοβιθικε τον σκυλο',1],['Η γάτα κρύφτηκε και φοβήθηκε.',0],['Επειδή φοβήθηκε τον σκύλο η γάτα κρύφτηκε',1]];
   jt.forEach(([v,e])=>{ if(grade(J,{},v).score!==e){bad++; log.push('JOIN '+v);} });
   const CA=BANK.find(q=>q.check==='causal');
-  [['γιατί πεινάει',1],['επειδη ηθελε να παιξει',1],['όταν πεινάει',0],['γιατί',0],['μια και ήταν βράδυ',1]].forEach(([v,e])=>{ if(grade(CA,{},v).score!==e){bad++; log.push('CAUSAL '+v);} });
+  [['γιατί πεινάει',1],['επειδη ηθελε να παιξει',1],['όταν πεινάει',0],['γιατί',1],['μια και ήταν βράδυ',1],['ΓΙΑΤΙ ΤΟ ΘΕΛΕΙ',1],['τρέχει γιατί πεινάει',1],['επειδή',1],['πεινάει πολύ',0]].forEach(([v,e])=>{ if(grade(CA,{},v).score!==e){bad++; log.push('CAUSAL '+v);} });
   const EX=BANK.find(q=>q.check==='expand'&&q.stmt==='Η αγελάδα βόσκει.');
   [['Η μεγάλη αγελάδα βόσκει ήσυχα.',1],['Η αγελάδα βόσκει.',0],['Η καφετιά γίδα βόσκει στο λιβάδι.',0],['Η αγελαδα βοσκει στο λιβαδι',1]].forEach(([v,e])=>{ if(grade(EX,{},v).score!==e){bad++; log.push('EXPAND '+v);} });
   const SI=BANK.find(q=>q.k==='simple');
