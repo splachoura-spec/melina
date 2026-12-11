@@ -774,6 +774,80 @@ function genDelta(){
 const GENS={parenH:()=>genParen('H'),parenY:()=>genParen('Y'),verb:genCase,grid:genGrid,art:genArt,tistis:genTis,metoxi:genMetoxi,ae:genAE,tap:genTap,copy:genCopy,join:genJoin,delta:genDelta};
 const GEN_BY_T={A:['art','tistis'],E:['parenH','parenY','verb','grid'],C:['tap','copy','join'],S:['ae'],M:['metoxi'],O:['delta']};
 
+/* ======================= ΑΓΝΩΣΤΗ ΟΡΘΟΓΡΑΦΙΑ: λέξεις από όλη την Ενότητα 4 (εκτός από τα 3 κείμενα που ξέρει) ======================= */
+const UW={
+ 'Επίθετα για προτερήματα':['ήρεμος','έξυπνος','ευγενικός','συναισθηματικός','ευαίσθητος','ακούραστος','εύθυμος','ακίνδυνος','παιχνιδιάρης','υπεύθυνος','υποχωρητικός','ευχάριστος','τίμιος','δίκαιος','προσεκτικός','αστείος','αυθόρμητος','σοβαρός','αγαπητός','πρόθυμος','τολμηρός','γενναίος','φιλήσυχος'],
+ 'Επίθετα για ελαττώματα':['επιπόλαιος','ζαβολιάρης','δυσάρεστος','ψυχρός','μαρτυριάρης','νευρικός','φιλοπόλεμος','φωνακλάς','ζηλιάρης','αφελής','πονηρός','ύπουλος','αγενής','ευέξαπτος','εκδικητικός','αναίσθητος','τεμπέλης','επικίνδυνος','κατσούφης','ιδιότροπος','απρόσεκτος','άγριος','αργοκίνητος','πεισματάρης','ανυποχώρητος','εύθικτος'],
+ 'Μετοχές σαν επίθετα':['δυστυχισμένος','ευτυχισμένος','θλιμμένος','λυπημένος','παραπονεμένος','στενοχωρημένος','χαρούμενος','αγαπημένος'],
+ 'Επίθετα για το αγρόκτημα':['αγελαδινός','ανθεκτικός','γαλακτοκομικός','εξημερωμένος','επιθετικός','ζωηρός','θηλυκός','θρεπτικός','κατσικίσιος','κουραστικός','νόστιμος','παραγωγικός','πρόβειος','υγιεινός','χοιρινός'],
+ 'Ο Μάγκας (όλο το κείμενο)':['βαπόρι','μύριζε','ταξίδευε','οικογένεια','ιδιαίτερη','γνωριμία','δίδυμες','αφέντη','περιβολιού','υπηρέτης','παραμονή','καταδεχόταν','επισκέψεις','μετρημένα','χάδια','πανηγύρι','επιβάτες','κοπέλα','έφταιγα','πάνινη','καρέκλα','κουβέντιαζε','κρεμόταν','βαστούσε','κουρελάκι','ανασηκώθηκα','ύψωσα','εξακολουθούσε','πηγαινοέρχεται','όρμησα','άρπαξα','τίναξα','πνοή','δαγκωματιές','κομμάτια','επανάσταση','νταντελένιο','μαντίλι','ξεφωνίζοντας','συντροφιές','πλαγιαστή','συλλογιστώ','ευχαριστήσω','μπατσιές','ράχη','φιλότιμο','πειράχτηκε','ελευθερίες'],
+ 'Το μπουλντόγκ (όλο το κείμενο)':['ράτσα','σύνθετη','ταύρο','ευγενικά','υπομονετικά','παρατηρητές','προστάτες','περιουσίας','εκπαίδευση','καλλωπισμός','άσκηση','βούρτσισμα','εβδομάδα','ζάρες','μουσούδα','καθάρισμα','καθιστική','θεωρείται','τετράγωνο','διάρκεια','φιόγκος','σκεπή'],
+ 'Οι γάτες και το ποίημα':['γατόφιλη','προτιμούν','αγριεύουν','ντόμπρα','δαγκωνιά','γατίσιες','νυχιές','αποκλείεται','συνοδεύονται','βεβαίως','αγαπήσει','αποκλειστικά','διάλεξαν','συμβαίνει','ετοιμάζεις','καμπουριάζεις','θυμώνεις','τσακωμοί','ζυγώνεις','στιγμή','βδομάδες','γκρίνια','ησυχία','κατεβάζει','ομιλία','εχθροί','φιλιώσαν','συντρόφεψαν','ειρήνη','αφεντικό','κουρελιάζεις','νευριάζεις','ομοιοκαταληξία'],
+ 'Το κατσικάκι':['βέλαζε','αγρίευε','χασάπη','θυμωμένος','χάιδευες','αγκαλιά','αισθάνεται','ζεστασιά','ηρεμήσω','σηκώθηκα','κατέβηκα','κατσικάκι','αυτοκινήτου','αγκάλιασα','κοιμηθήκαμε','υπέροχο','απελπισμένη','εκδρομή','ποιμενική'],
+ 'Το αγρόκτημα, ο Φοξ και ο λύκος':['περιβόλι','ειδών','κατσίκες','φροντίζει','τρελαίνεται','φύλακα','άγγελο','αγροκτήματος','χοροπηδάει','γλείφει','παπούτσια','παραθύρι','απομακρύνθηκε','κοπάδι','θάμνους','ξαφνικά','ξεφυτρώνει','τρόμαξε','ακίνητη','παραλύσει','φοβήθηκε','τελευταία','κουνήθηκε','εφημερίδα','αφιέρωμα','πληροφορίες','δημοσιογράφοι','κατοικίδια','συνέντευξη','ενδιαφέρον','σημαντικό','αγρότη','πρωταγωνιστή','συμπεριφορά'],
+ 'Λέξεις της θεωρίας':['χαρακτηριστικά','εξωτερική','εμφάνιση','προτερήματα','ελαττώματα','συνήθειες','συμπεριφέρεται','συμπέρασμα']
+};
+const UWORDS=[].concat(...Object.values(UW));
+/* δικές μας προτάσεις με λέξεις της ενότητας (σαν άγνωστο κείμενο) */
+const USENT=['Ο Ρεξ είναι ένα ήρεμο και ευγενικό σκυλί με κοντό καφετί τρίχωμα.','Είναι πιστός, πρόθυμος και πολύ παιχνιδιάρης, αλλά καθόλου επιθετικός.','Κάθε εβδομάδα τον βουρτσίζουμε και καθαρίζουμε τις ζάρες γύρω από τη μουσούδα του.','Όταν γυρίζω από το σχολείο, χοροπηδάει γύρω μου και κουνάει την ουρά του.',
+ 'Η γάτα της γειτόνισσας είναι ιδιότροπη και κατσούφα.','Όταν αγριεύει, καμπουριάζει, φυσάει και σου δίνει μια ύπουλη νυχιά.','Ο σκύλος μας τη ζυγώνει με προσοχή, γιατί φοβάται τα νύχια της.','Ίσως μια μέρα φιλιώσουν και φάνε στο ίδιο πιάτο.',
+ 'Παραμονή του Πάσχα ο θείος μάς έφερε ένα υπέροχο κατσικάκι.','Το βράδυ βέλαζε απελπισμένο στην πίσω αυλή και δεν μπορούσε να ηρεμήσει.','Σηκώθηκα στις μύτες των ποδιών, το πήρα αγκαλιά και ένιωσε τη ζεστασιά μου.',
+ 'Στο αγρόκτημα της γιαγιάς ζουν πολλών ειδών ζώα και ένα εξημερωμένο γουρουνάκι.','Ο αγρότης ξυπνάει πολύ νωρίς, γιατί η δουλειά του είναι κουραστική.','Το φρέσκο γάλα είναι θρεπτικό και υγιεινό.',
+ 'Ο Μάγκας ήταν ζωηρός και αυθόρμητος, αλλά ποτέ ύπουλος.','Το βαπόρι ήταν γεμάτο επιβάτες και η θάλασσα μύριζε δυνατά.','Ο λύκος ξεφύτρωσε μέσα από τους θάμνους και η κατσίκα τρόμαξε.','Η κατσίκα έμεινε ακίνητη, γιατί είχαν παραλύσει τα πόδια της.',
+ 'Οι δημοσιογράφοι της τάξης πήραν συνέντευξη από τον αγρότη.','Το καφετί σκυλάκι είναι ο φύλακας άγγελος του αγροκτήματος.','Ο σκύλος και η γάτα σταμάτησαν τους τσακωμούς και έγιναν φίλοι.','Η μαμά μου είναι γατόφιλη και προτιμά τις γάτες από τους σκύλους.',
+ 'Το κουρελάκι πηγαινοερχόταν μπροστά στη μουσούδα του Μάγκα.','Η Εύα γελούσε με την καρδιά της, ενώ οι δίδυμες ξεφώνιζαν.','Ο δυστυχισμένος σκύλος ήταν θλιμμένος και παραπονεμένος.'];
+
+/* σημεία που δυσκολεύουν: δίψηφα, διπλά σύμφωνα, ι/η/υ, ο/ω, ε/αι */
+const SEG2=['ει','εί','οι','οί','αι','αί','υι','υί','αυ','αύ','ευ','εύ','ου','ού'];
+const DBL=/^(κκ|λλ|μμ|νν|ππ|ρρ|σσ|ττ|γγ|ββ)/;
+const SEG1='ηήιίυύοόωώεέ';
+function segs(w){ // λίστα {i,len,s,cand}
+  const out=[]; const lw=w.toLowerCase(); let i=0;
+  while(i<lw.length){
+    const two=lw.slice(i,i+2);
+    if(SEG2.includes(two)){ const nxt=lw[i+2]||''; const ok=stripT(two)!=='ου' && !(['αυ','ευ'].includes(stripT(two))&&/[αεηιουωάέήίόύώ]/.test(nxt)); out.push({i,len:2,s:w.slice(i,i+2),cand:ok}); i+=2; continue; }
+    const m=lw.slice(i).match(DBL); if(m){ out.push({i,len:2,s:w.slice(i,i+2),cand:true}); i+=2; continue; }
+    if(SEG1.includes(lw[i])){ out.push({i,len:1,s:w[i],cand:i>0||w[i]===lw[i]}); i++; continue; }
+    i++;
+  }
+  return out.filter(x=>x.cand);
+}
+function maskWord(w,n){
+  const c=segs(w); if(!c.length) return w;
+  const pick=new Set(shuffle(c).slice(0,Math.min(n,c.length)).map(x=>x.i));
+  let o='', i=0; for(const x of c.slice().sort((a,b)=>a.i-b.i)){ if(!pick.has(x.i)) continue; o+=w.slice(i,x.i)+'[['+x.s+']]'; i=x.i+x.len; } return o+w.slice(i);
+}
+const SWAP={'η':'ι','ι':'η','υ':'ι','ή':'ί','ί':'ή','ύ':'ί','ει':'ι','εί':'ί','οι':'ι','οί':'ί','αι':'ε','αί':'έ','ε':'αι','έ':'αί','ο':'ω','ω':'ο','ό':'ώ','ώ':'ό','υι':'ι','υί':'ί','αυ':'αφ','αύ':'άφ','ευ':'εφ','εύ':'έφ','γγ':'γκ'};
+function corrupt(w){
+  const c=shuffle(segs(w).filter(x=>x.i+x.len<w.length-1));
+  for(const x of c){ let r=SWAP[x.s.toLowerCase()];
+    const b=stripT(x.s.toLowerCase()); if(b==='αυ'||b==='ευ'){ const nx=stripT(w[x.i+2]||'').toLowerCase(); const voiceless='θκξπστφχψ'.includes(nx); const acc=x.s.toLowerCase()!==b; r=(b==='αυ'?(acc?'ά':'α'):(acc?'έ':'ε'))+(voiceless?'φ':'β'); }
+    if(r===undefined){ if(DBL.test(x.s.toLowerCase())) r=x.s[0]; else continue; }
+    const v=w.slice(0,x.i)+r+w.slice(x.i+x.len); if(v!==w) return v; }
+  return w+'ς';
+}
+function genLetters2(){
+  const ws=shuffle(UWORDS.filter(w=>segs(w).length)).slice(0,5);
+  return {id:gid(),t:'O',k:'letters2',type:'fill',gen:true,q:'Γράψε τα γράμματα που λείπουν (λέξεις της ενότητας).',text:ws.map(w=>maskWord(w,w.length>7?2:1)).join(' · '),why:ws.join(' · ')+'.'};
+}
+function genDict(){
+  const ss=shuffle(USENT).slice(0,2); let total=0;
+  const lines=ss.map(s=>{ const words=s.split(' '); const idx=shuffle(words.map((w,i)=>i).filter(i=>words[i].replace(/[^\p{L}]/gu,'').length>=4)).slice(0,2);
+    return words.map((w,i)=>{ if(!idx.includes(i)) return w; const m=w.match(/^([\p{L}]+)(.*)$/u); if(!m) return w; const mk=maskWord(m[1],1); if(mk!==m[1]) total++; return mk+m[2]; }).join(' '); });
+  return {id:gid(),t:'O',k:'dict',type:'fill',gen:true,q:'Άγνωστη ορθογραφία: γράψε τα γράμματα που λείπουν.',text:lines.join('\n'),why:ss.join(' ')};
+}
+function genFix2(){
+  const ws=shuffle(UWORDS).slice(0,4); const bad=Math.floor(Math.random()*4); const shown=ws.map((w,i)=>i===bad?corrupt(w):w);
+  return {id:gid(),t:'O',k:'fix2',type:'line',gen:true,q:'Μία λέξη έχει λάθος. Γράψ’ την σωστά.',stmt:shown.join(' · '),answers:[ws[bad]],why:'Σωστό: '+ws[bad]+'.'};
+}
+function genSp2(){
+  const w=rnd(UWORDS); const a=corrupt(w); let b=corrupt(w), t=0; while((b===a||b===w)&&t<20){ b=corrupt(w); t++; }
+  const opts=[w,a]; if(b!==a&&b!==w) opts.push(b);
+  return {id:gid(),t:'O',k:'sp2',type:'mc',gen:true,q:'Ποια λέξη γράφεται σωστά;',opts,why:'Σωστό: '+w+'.'};
+}
+Object.assign(GENS,{letters2:genLetters2,dict:genDict,fix2:genFix2,sp2:genSp2});
+GEN_BY_T.O=['dict','letters2','fix2','sp2'];
+
 /* έτοιμες ασκήσεις: πρώτα όσες δεν έχει δει */
 const LS_SEEN='glossa4-seen-v1';
 function pickFresh(pool,n){
@@ -789,7 +863,7 @@ BANK.forEach(q=>{ if(q.k) return;
   if(q.type==='fill'){ q.k = q.id===DELTA_ID?'delta' : q.t==='A'?'art' : q.t==='E'?'end' : q.t==='O'?'letters':'fill'; }
   else q.k=q.type; });
 /* Διαγώνισμα σαν στο σχολείο: μόνο γράψιμο */
-const PROVA_W=[['C','tap',2,1],['E','parenH',1,1],['E','parenY',1,1],['A','tistis',1,1],['A','art',1,1],['S','ae',2,2],['M','metoxi',2,1],['O','delta',1,0],['O','letters',0,1],['O','fix',0,2]];
+const PROVA_W=[['C','tap',2,1],['E','parenH',1,1],['E','parenY',1,1],['A','tistis',1,1],['A','art',1,1],['S','ae',2,2],['M','metoxi',2,1],['O','dict',1,0],['O','letters2',1,0],['O','fix2',1,0],['O','sp2',1,0]];
 const PW_N=PROVA_W.reduce((a,x)=>a+x[2]+x[3],0);
 const QUICK_K=['mc','pick','tap','end','letters'];
 
@@ -879,7 +953,7 @@ function startProva(){
     let pool=BANK.filter(q=>q.t===t && q.id!==DELTA_ID && QUICK_K.includes(q.k));
     let n=PROVA[t]; let pick;
     const seen=load(LS_SEEN,{}); const fr=pool.filter(q=>!seen[q.id]); if(fr.length>=n) pool=fr;
-    if(t==='O'){ pick=stratified(pool,n-1); pick.push(genDelta()); }
+    if(t==='O'){ pick=[]; for(let x=0;x<n;x++) pick.push(GENS[['letters2','sp2','fix2','dict'][x%4]]()); }
     else pick=stratified(pool,n);
     pick.forEach(q=>{ if(!q.gen) seen[q.id]=1; }); store(LS_SEEN,seen);
     items=items.concat(shuffle(pick));
@@ -896,10 +970,10 @@ function startWritten(){
   S=mkRun('write',items); save(); renderQ();
 }
 function startSheet(){
-  S=mkRun('sheet',SHEET.concat([DELTA_ID]).map(id=>byId[id])); save(); renderQ();
+  S=mkRun('sheet',SHEET.map(id=>byId[id]).concat([genDict()])); save(); renderQ();
 }
 function startTheme(t){
-  const gk=GEN_BY_T[t]||[]; const ng=gk.length?5:0; const qs=[];
+  const gk=GEN_BY_T[t]||[]; const ng=t==='O'?12:(gk.length?5:0); const qs=[];
   for(let x=0;x<ng;x++) qs.push(GENS[rnd(gk)]());
   const pool=BANK.filter(q=>q.t===t); const seen=load(LS_SEEN,{}); const fr=pool.filter(q=>!seen[q.id]);
   const fixed=stratified(fr.length>=12-ng?fr:pool,12-ng); fixed.forEach(q=>{ seen[q.id]=1; }); store(LS_SEEN,seen);
@@ -1113,7 +1187,8 @@ function renderTheory(){
    <table class="tt"><tr><th>Ρήμα σε</th><th>Μετοχή σε</th><th>Παράδειγμα</th></tr><tr><td>-ίζω</td><td>-ισμένος</td><td>φυλακίζω ➜ φυλακισμένος</td></tr><tr><td>-ώνω</td><td>-ωμένος</td><td>θυμώνω ➜ θυμωμένος</td></tr><tr><td>-άζω</td><td>-ασμένος</td><td>φουρτουνιάζω ➜ φουρτουνιασμένος</td></tr><tr><td>-άζω (-αξα)</td><td>-αγμένος</td><td>χαράζω ➜ χαραγμένος, τρομάζω ➜ τρομαγμένος</td></tr><tr><td>-άω</td><td>-ασμένος / -ημένος</td><td>χαλάω ➜ χαλασμένος, αγαπάω ➜ αγαπημένος</td></tr><tr><td>-εύω</td><td>-εμένος</td><td>μαγεύω ➜ μαγεμένος</td></tr><tr><td>άλλα</td><td></td><td>δένω ➜ δεμένος · γράφω ➜ γραμμένος · κόβω ➜ κομμένος</td></tr></table>`)+
   T('O','7. Ορθογραφία',`<p><b>«Ο Μάγκας» (πλαίσιο)</b></p><blockquote class="stmt" style="font-weight:500">Θύμωσα κι εγώ. Κακιωμένος με όλους, αρνήθηκα να πάω στη γαλανομάτα Εγγλεζίτσα, που, μετανιωμένη τώρα, με ξαναφώναζε κοντά της. Δε μ’ αρέσουν οι άνθρωποι που ανακατώνονται στις δουλειές των άλλων, κι εννοούσα να της το αποδείξω.</blockquote>
    <p><b>Μπουλντόγκ (σελ. 55):</b> τρίχωμα · απαλό · συναντάμε · χρώματα · συνδυασμούς · εκτός · μαύρου · συνηθισμένα · καστανοκόκκινο · πυρρόξανθο · σταχτί</p>
-   <p><b>«Αγάπες… με ουρά»:</b> πρέπει · θεωρείς · δικιά · γιατί · γενικά · πλάσματα · μονόχνοτα · ανεξάρτητα · θέλουν · ν’ ανήκουν · κανέναν · εαυτό</p>`)+
+   <p><b>«Αγάπες… με ουρά»:</b> πρέπει · θεωρείς · δικιά · γιατί · γενικά · πλάσματα · μονόχνοτα · ανεξάρτητα · θέλουν · ν’ ανήκουν · κανέναν · εαυτό</p>
+   <h2 style="margin-top:14px">Άγνωστη ορθογραφία: λέξεις από όλη την ενότητα</h2>`+Object.keys(UW).map(g=>`<p><b>${esc(g)}:</b> ${UW[g].map(esc).join(' · ')}</p>`).join(''))+
   `<p class="foot"><a href="#" id="back2">← Πίσω</a></p>`;
   $('#back').onclick=$('#back2').onclick=e=>{e.preventDefault(); renderStart();};
 }
@@ -1161,11 +1236,14 @@ function selftest(){
     if(q.type==='grid'){ right=gridBlanks(q).map(p=>p.b[0]); wrong=right.map(()=>'ζζ'); }
     if(q.type==='line'){ right=q.answers[0]; wrong='ζζζ'; }
     if(q.type==='pick'){ right=q.ans; wrong=1-q.ans; }
+    if(q.type==='mc'){ right=0; wrong=1; if(new Set(q.opts).size!==q.opts.length||q.opts.slice(1).includes(q.opts[0])){bad++; log.push('SP2DUP '+q.opts);} }
+    if(k==='fix2'&&q.stmt.split(' · ').includes(q.answers[0])){bad++; log.push('FIX2SAME '+q.stmt);}
+    if((k==='letters2'||k==='dict')&&!parseFill(q.text).some(p=>p.b)){bad++; log.push('NOBLANK '+k);}
     if(q.type==='tap'){ right=tapTarget(q); wrong=[tapWords(q.s).length-1].filter(x=>!tapTarget(q).includes(x)); if(!wrong.length) wrong=[0]; if(q.s.indexOf(q.target)<0){bad++; log.push('GENTAP '+q.s);} }
     const g1=grade(q,{},right).score, g2=grade(q,{},wrong).score;
     if(g1!==1||g2!==0){ bad++; log.push('GENFAIL '+k+' '+g1+' '+g2+' '+txt.slice(0,160)); break; }
     if(k==='delta'&&parseFill(q.text).filter(p=>p.b).length!==12){ bad++; log.push('DELTA12'); }
-    if(r<5) samples.push(k+' | '+(q.text||q.stmt||q.s||JSON.stringify(q.rows)));
+    if(r<5) samples.push(k+' | '+(q.text||q.stmt||q.s||(q.opts&&q.opts.join(' / '))||JSON.stringify(q.rows)));
     S=mkRun('theme',[q],{theme:q.t}); S.ans[0]=right; try{ renderQ(); S.done[0]=g1; renderQ(); }catch(e){ bad++; log.push('GENRENDER '+k+' '+e.message); break; }
   } }
   try{ for(const t of Object.keys(TH)){ startTheme(t); if(S.items.length!==12){bad++; log.push('THEME LEN '+t+' '+S.items.length);} renderQ(); } startWritten(); const ids1=S.items.map(i=>i.id).join(); startWritten(); if(S.items.map(i=>i.id).join()===ids1){bad++; log.push('SAME EXAM');} renderQ(); renderResult(); }catch(e){ bad++; log.push('FLOW2 '+e.message); }
